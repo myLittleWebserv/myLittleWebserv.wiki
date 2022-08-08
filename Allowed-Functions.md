@@ -10,7 +10,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 - ntohs, ntohl 은 반대.
 
 
-## socket (int domain, int type, int protocol) 
+## int socket (int domain, int type, int protocol) 
 
 [man socket](https://man7.org/linux/man-pages/man2/socket.2.html)
 
@@ -44,7 +44,13 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 * 실패 : -1, errno 설정
 
 
+## in_addr_t inet_addr(const char *ip)
 
+* 0.0.0.0 형식의 아이피 주소를 network byte order의 binary로 바꿔주는 함수.
+* typedef uint32_t in_addr_t;
+
+
+## int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen)
 
 
 
