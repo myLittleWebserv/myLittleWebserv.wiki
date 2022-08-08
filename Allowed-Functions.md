@@ -101,6 +101,10 @@ struct sockaddr_in{
 
 `typedef unsigned int socklen_t`
 
+### RETURN VALUE
+* 성공: 0
+* 실패: -1, errno
+
 ### 사용예시
 
 ```
@@ -126,9 +130,6 @@ int main() {
 
 ```
 
-### RETURN VALUE
-* 성공: 0
-* 실패: -1, errno
 
 
 
