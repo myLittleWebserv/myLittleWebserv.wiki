@@ -97,7 +97,11 @@ struct sockaddr_in{
 
 ```
 
-사용예시
+### socklen_t
+
+`typedef unsigned int socklen_t`
+
+### 사용예시
 
 ```
 #include <arpa/inet.h>
