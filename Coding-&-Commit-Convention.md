@@ -26,7 +26,7 @@
 - 구조체는 특수한 사항(ex. 성능 문제)을 제외하고 사용하지 않는다.
 - 함수의 지역 변수 이름은 스네이크 케이스 ( char snake_case )
 - 매크로 상수와 enum값 대문자 ( enum MyBool { FALSE, TRUE } )
-- 클래스 private, protected 멤버 함수 앞에는 _(언더바) 한개 + 카멜 케이스 ( void _myFunc )
+- 클래스 private, protected 멤버 함수 앞에는 _(언더바) 한 개 + 카멜 케이스 ( void _myFunc ) -> 흐음... 별로일지도?
 - 클래스 public 멤버 함수 카멜 케이스 ( void myInterface )
 - 들여쓰기는 스페이스 2개 (탭 아님) 
 - 클래스 멤버 함수의 구현이 2줄 이상일 때, 클래스의 정의에서 밖으로 뺀다.
