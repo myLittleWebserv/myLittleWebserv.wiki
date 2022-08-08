@@ -52,7 +52,13 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 ## int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen)
 
+### struct sockaddr
 
+`struct sockaddr
+  {
+    short sa_;	/* Common data: address family and length.  */
+    char  sa_data[14];	/* Address data.  */
+ };`
 
 
 
