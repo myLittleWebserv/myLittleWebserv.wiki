@@ -135,6 +135,26 @@ int main() {
 
 ```
 
+## listen
+
+[man page](https://man7.org/linux/man-pages/man2/listen.2.html)
+
+`int listen(int sockfd, int backlog);`
+
+### sockfd
+인자로 들어온 소켓을 passive socket으로 만들고, accept를 이용해 연결 요청을 받는 데에 사용됨.
+소켓의 타입은 SOCK_STREAM, SOCK_SEQPACKET 중 하나.
+
+       The backlog argument defines the maximum length to which the
+       queue of pending connections for sockfd may grow.  If a
+       connection request arrives when the queue is full, the client may
+       receive an error with an indication of ECONNREFUSED or, if the
+       underlying protocol supports retransmission, the request may be
+       ignored so that a later reattempt at connection succeeds.
+
+### RETURN VALUE
+* 성공: 0
+* 실패: -1, errno
 
 
 
