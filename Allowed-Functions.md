@@ -161,25 +161,20 @@ int main() {
 
 `int accept(int sockfd, struct sockaddr *restrict addr, socklen_t *restrict addrlen);`
 
- connection-based socket types (SOCK_STREAM, SOCK_SEQPACKET)와 사용.
+* connection-based socket types (SOCK_STREAM, SOCK_SEQPACKET)와 사용.
+* 소켓이 듣고 있는, 연결을 기다리는 queue에서 첫 번째 요청을 꺼내서 새로운 소켓을 만들고 fd 리턴.
+* 새로 생성된 소켓은 LISTEN상태가 아님.
+* 원래 소켓은 이 함수 호출에 영향을 받지 않음.
 
-       It extracts the first connection request on the queue of pending connections for the
-       listening socket, sockfd, creates a new connected socket, and
-       returns a new file descriptor referring to that socket.  The
-       newly created socket is not in the listening state.  The original
-       socket sockfd is unaffected by this call.
+### int sockfd
+* socket() -> bind() -> listen()을 거친 socket fd
 
-       The argument sockfd is a socket that has been created with
-       [socket(2)](https://man7.org/linux/man-pages/man2/socket.2.html), bound to a local address with [bind(2)](https://man7.org/linux/man-pages/man2/bind.2.html), and is
-       listening for connections after a [listen(2)](https://man7.org/linux/man-pages/man2/listen.2.html).
+### struct sockaddr* restrict addr
+* structure is filled in with the address of the peer socket, as known to the communications layer. -> peer socket?
+* addr로 리턴되는 데이터의 정확한 형식은 소켓의 address family에 따라 정해짐.
+* NULL이면, 아무것도 채워지지 않음. 이 경우 addrlen도 NULL이어야함.
 
-       The argument addr is a pointer to a sockaddr structure.  This
-       structure is filled in with the address of the peer socket, as
-       known to the communications layer.  The exact format of the
-       address returned addr is determined by the socket's address
-       family (see [socket(2)](https://man7.org/linux/man-pages/man2/socket.2.html) and the respective protocol man pages).
-       When addr is NULL, nothing is filled in; in this case, addrlen is
-       not used, and should also be NULL.
+### socklen_t* restrict arrlen
 
        The addrlen argument is a value-result argument: the caller must
        initialize it to contain the size (in bytes) of the structure
@@ -217,7 +212,7 @@ int main() {
               Set the close-on-exec (FD_CLOEXEC) flag on the new file
               descriptor.  See the description of the O_CLOEXEC flag in
               [open(2)](https://man7.org/linux/man-pages/man2/open.2.html) for reasons why this may be useful.
-RETURN VALUE         [top](https://man7.org/linux/man-pages/man2/accept4.2.html#top_of_page)
+### RETURN VALUE         [top](https://man7.org/linux/man-pages/man2/accept4.2.html#top_of_page)
        On success, these system calls return a file descriptor for the
        accepted socket (a nonnegative integer).  On error, -1 is
        returned, [errno](https://man7.org/linux/man-pages/man3/errno.3.html) is set to indicate the error, and addrlen is left
