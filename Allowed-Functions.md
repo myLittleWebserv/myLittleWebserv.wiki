@@ -60,29 +60,29 @@ typedef unsigned short int sa_family_t;
 struct sockaddr
   {
     sa_family_t sa_family;    /* Common data: address family and length.  */
-    char  sa_data[14];	      /* Address data.  */
+    char        sa_data[14];	      /* Address data.  */
  }; // 16 byte = 2byte + 14byte;
 ```
+원래 위의 sockaddr구조체를 사용했지만, data부분에 포트와 아이피가 같이 붙어 있어서 매우 불편.
+그래서 아래의 구조체로 편리성을 높이고, 함수에 인자로 대입할 때 형변환을 해주는 방식으로 사용함.
 ```
 typedef uint16_t in_port_t;
 
 /* Structure describing an Internet socket address.  */
-struct sockaddr_in
-{
-    sa_family_t sin_family;
-    in_port_t sin_port;			/* Port number.  */
+struct sockaddr_in{
+    sa_family_t    sin_family;
+    in_port_t      sin_port;	        /* Port number.  */
     struct in_addr sin_addr;		/* Internet address.  */
 
     /* Pad to size of `struct sockaddr'.  */
-    unsigned char sin_zero[sizeof (struct sockaddr)
+    unsigned char  sin_zero[sizeof (struct sockaddr)
 			   - sizeof (sa_family)
 			   - sizeof (in_port_t)
 			   - sizeof (struct in_addr)];
 }; // 16byte = 2byte + 2byte + 4byte + 8byte
 
 typedef uint32_t in_addr_t;
-struct in_addr
-{
+struct in_addr{
     in_addr_t s_addr;
 };
 ```
