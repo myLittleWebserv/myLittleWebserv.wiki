@@ -47,6 +47,7 @@
 # 💪 공부 자료
 - [eunhkim님의 webserv 튜토리얼](https://42seoul.gitbook.io/webserv/)
 - [socketaddr에 대한 이해](https://techlog.gurucat.net/292) ([man page](https://linux.die.net/man/7/ip))
+- [tcp/ip state transition diagram](https://users.cs.northwestern.edu/~agupta/cs340/project2/TCPIP_State_Transition_Diagram.pdf)
 
 
 
