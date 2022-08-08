@@ -35,6 +35,11 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 * **SOCK_DGRAM**    Supports datagrams (connectionless, unreliable messages of
               a fixed maximum length). (UDP)
 
+*  **SOCK_SEQPACKET**  Provides a sequenced, reliable, two-way connection-based
+              data transmission path for datagrams of fixed maximum
+              length; a consumer is required to read an entire packet
+              with each input system call.
+
 다른 옵션은 man page 참고.
 
 ### protocol
