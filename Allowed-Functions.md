@@ -67,6 +67,10 @@ struct sockaddr
 그래서 아래의 구조체로 편리성을 높이고, 함수에 인자로 대입할 때 형변환을 해주는 방식으로 사용함.
 ```
 typedef uint16_t in_port_t;
+typedef uint32_t in_addr_t;
+struct in_addr{
+    in_addr_t s_addr;
+};
 
 /* Structure describing an Internet socket address.  */
 struct sockaddr_in{
@@ -81,10 +85,6 @@ struct sockaddr_in{
 			   - sizeof (struct in_addr)];
 }; // 16byte = 2byte + 2byte + 4byte + 8byte
 
-typedef uint32_t in_addr_t;
-struct in_addr{
-    in_addr_t s_addr;
-};
 ```
 
 
