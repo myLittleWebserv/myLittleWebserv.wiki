@@ -69,8 +69,8 @@ typedef unsigned short int sa_family_t;
 
 struct sockaddr
   {
-    sa_family_t sa_family;    /* Common data: address family and length.  */
-    char        sa_data[14];	      /* Address data.  */
+    sa_family_t sa_family;        /* Common data: address family and length.  */
+    char        sa_data[14];	  /* Address data.  */
  }; // 16 byte = 2byte + 14byte;
 ```
 원래 위의 sockaddr구조체를 사용했지만, data부분에 포트와 아이피가 같이 붙어 있어서 매우 불편.
