@@ -170,7 +170,7 @@ int main() {
 * socket() -> bind() -> listen()을 거친 socket fd
 
 ### struct sockaddr* restrict addr
-* structure is filled in with the address of the peer socket, as known to the communications layer. -> peer socket?
+* 구조체는 peer socket의 주소로 채워짐. ( peer socket: 서버 입장에선, 접속을 요청한 client 쪽 소켓 )
 * addr로 리턴되는 데이터의 정확한 형식은 소켓의 address family에 따라 정해짐.
 * NULL이면, 아무것도 채워지지 않음. 이 경우 addrlen도 NULL이어야함.
 
