@@ -135,6 +135,7 @@ int main() {
 
 ```
 
+
 ## listen
 
 [man listen](https://man7.org/linux/man-pages/man2/listen.2.html)
@@ -146,18 +147,91 @@ int main() {
 * 소켓의 타입은 SOCK_STREAM, SOCK_SEQPACKET 중 하나.
 
 ### int backlog
-
-       The backlog argument defines the maximum length to which the
-       queue of pending connections for sockfd may grow.  If a
-       connection request arrives when the queue is full, the client may
-       receive an error with an indication of ECONNREFUSED or, if the
-       underlying protocol supports retransmission, the request may be
-       ignored so that a later reattempt at connection succeeds.
+* 연결을 기다리는 queue의 최대 사이즈.
+* queue가 꽉 찼을 때 클라이언트가 연결 시도를 하면, 클라이언트에 ECONNREFUSED를 보냄. 프로토콜이 재송신 기능을 지원하면 그냥 무시.
 
 ### RETURN VALUE
 * 성공: 0
 * 실패: -1, errno
 
+
+## accept
+
+[man accept](https://man7.org/linux/man-pages/man2/accept4.2.html)
+
+`int accept(int sockfd, struct sockaddr *restrict addr, socklen_t *restrict addrlen);`
+
+ connection-based socket types (SOCK_STREAM, SOCK_SEQPACKET)와 사용.
+
+       It extracts the first connection request on the queue of pending connections for the
+       listening socket, sockfd, creates a new connected socket, and
+       returns a new file descriptor referring to that socket.  The
+       newly created socket is not in the listening state.  The original
+       socket sockfd is unaffected by this call.
+
+       The argument sockfd is a socket that has been created with
+       [socket(2)](https://man7.org/linux/man-pages/man2/socket.2.html), bound to a local address with [bind(2)](https://man7.org/linux/man-pages/man2/bind.2.html), and is
+       listening for connections after a [listen(2)](https://man7.org/linux/man-pages/man2/listen.2.html).
+
+       The argument addr is a pointer to a sockaddr structure.  This
+       structure is filled in with the address of the peer socket, as
+       known to the communications layer.  The exact format of the
+       address returned addr is determined by the socket's address
+       family (see [socket(2)](https://man7.org/linux/man-pages/man2/socket.2.html) and the respective protocol man pages).
+       When addr is NULL, nothing is filled in; in this case, addrlen is
+       not used, and should also be NULL.
+
+       The addrlen argument is a value-result argument: the caller must
+       initialize it to contain the size (in bytes) of the structure
+       pointed to by addr; on return it will contain the actual size of
+       the peer address.
+
+       The returned address is truncated if the buffer provided is too
+       small; in this case, addrlen will return a value greater than was
+       supplied to the call.
+
+       If no pending connections are present on the queue, and the
+       socket is not marked as nonblocking, accept() blocks the caller
+       until a connection is present.  If the socket is marked
+       nonblocking and no pending connections are present on the queue,
+       accept() fails with the error EAGAIN or EWOULDBLOCK.
+
+       In order to be notified of incoming connections on a socket, you
+       can use [select(2)](https://man7.org/linux/man-pages/man2/select.2.html), [poll(2)](https://man7.org/linux/man-pages/man2/poll.2.html), or [epoll(7)](https://man7.org/linux/man-pages/man7/epoll.7.html).  A readable event will
+       be delivered when a new connection is attempted and you may then
+       call accept() to get a socket for that connection.
+       Alternatively, you can set the socket to deliver SIGIO when
+       activity occurs on a socket; see [socket(7)](https://man7.org/linux/man-pages/man7/socket.7.html) for details.
+
+       If flags is 0, then accept4() is the same as accept().  The
+       following values can be bitwise ORed in flags to obtain different
+       behavior:
+
+       SOCK_NONBLOCK
+              Set the O_NONBLOCK file status flag on the open file
+              description (see [open(2)](https://man7.org/linux/man-pages/man2/open.2.html)) referred to by the new file
+              descriptor.  Using this flag saves extra calls to [fcntl(2)](https://man7.org/linux/man-pages/man2/fcntl.2.html)
+              to achieve the same result.
+
+       SOCK_CLOEXEC
+              Set the close-on-exec (FD_CLOEXEC) flag on the new file
+              descriptor.  See the description of the O_CLOEXEC flag in
+              [open(2)](https://man7.org/linux/man-pages/man2/open.2.html) for reasons why this may be useful.
+RETURN VALUE         [top](https://man7.org/linux/man-pages/man2/accept4.2.html#top_of_page)
+       On success, these system calls return a file descriptor for the
+       accepted socket (a nonnegative integer).  On error, -1 is
+       returned, [errno](https://man7.org/linux/man-pages/man3/errno.3.html) is set to indicate the error, and addrlen is left
+       unchanged.
+
+   Error handling
+       Linux accept() (and accept4()) passes already-pending network
+       errors on the new socket as an error code from accept().  This
+       behavior differs from other BSD socket implementations.  For
+       reliable operation the application should detect the network
+       errors defined for the protocol after accept() and treat them
+       like EAGAIN by retrying.  In the case of TCP/IP, these are
+       ENETDOWN, EPROTO, ENOPROTOOPT, EHOSTDOWN, ENONET, EHOSTUNREACH,
+       EOPNOTSUPP, and ENETUNREACH.
 
 
 
