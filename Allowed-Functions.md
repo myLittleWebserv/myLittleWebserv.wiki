@@ -127,9 +127,9 @@ int main() {
 ```
 
 ### RETURN VALUE
-성공: 0
-실패: -1, errno
-       
+* 성공: 0
+* 실패: -1, errno
+
 
 
 
