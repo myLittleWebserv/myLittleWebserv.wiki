@@ -37,6 +37,10 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 /etc/protocols 참고.
 
+### RETURN VALUE
+* 성공 : 소켓 FD
+* 실패 : -1, errno 설정
+
 
 
 
