@@ -16,7 +16,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 `int socket (int domain, int type, int protocol);`
 
-### domain
+### int domain
 * **AF_INET**      IPv4 Internet protocols <-이거 쓸 듯 ?       [ip(7)](https://man7.org/linux/man-pages/man7/ip.7.html)
 
 다른 예시
@@ -27,7 +27,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 다른 옵션은 man page 참고.
 
-### type
+### int type
 * **SOCK_STREAM**   Provides sequenced, reliable, two-way, connection-based
               byte streams.  An out-of-band data transmission mechanism
               may be supported. (TCP)
@@ -42,7 +42,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 다른 옵션은 man page 참고.
 
-### protocol
+### int protocol
 
 /etc/protocols 참고.
 
