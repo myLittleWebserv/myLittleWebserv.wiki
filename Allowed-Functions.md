@@ -47,7 +47,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 ## in_addr_t inet_addr(const char *ip)
 
 * 0.0.0.0 형식의 아이피 주소를 network byte order의 binary로 바꿔주는 함수.
-* typedef uint32_t in_addr_t;
+* `typedef uint32_t in_addr_t;`
 
 
 ## int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen)
