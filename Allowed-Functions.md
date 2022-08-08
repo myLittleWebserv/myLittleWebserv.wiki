@@ -46,11 +46,15 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 ## in_addr_t inet_addr(const char *ip)
 
+[man inet_addr](https://www.freebsd.org/cgi/man.cgi?query=inet_addr&apropos=0&sektion=0&manpath=FreeBSD+4.6-RELEASE&format=html)
+
 * 0.0.0.0 형식의 아이피 주소를 network byte order의 binary로 바꿔주는 함수.
 * `typedef uint32_t in_addr_t;`
 
 
 ## int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen)
+
+[man inet_addr](https://man7.org/linux/man-pages/man2/bind.2.html)
 
 ### struct sockaddr
 
