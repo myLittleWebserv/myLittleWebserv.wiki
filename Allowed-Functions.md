@@ -67,7 +67,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 `int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);`
 
-### struct sockaddr
+### struct sockaddr* addr
 
 ```
 typedef unsigned short int sa_family_t;
@@ -102,7 +102,7 @@ struct sockaddr_in{
 
 ```
 
-### socklen_t
+### socklen_t addrlen
 
 `typedef unsigned int socklen_t`
 
@@ -141,9 +141,11 @@ int main() {
 
 `int listen(int sockfd, int backlog);`
 
-### sockfd
-인자로 들어온 소켓을 passive socket으로 만들고, accept를 이용해 연결 요청을 받는 데에 사용됨.
-소켓의 타입은 SOCK_STREAM, SOCK_SEQPACKET 중 하나.
+### int sockfd
+* 인자로 들어온 소켓을 passive socket으로 만들고, accept를 이용해 연결 요청을 받는 데에 사용됨.
+* 소켓의 타입은 SOCK_STREAM, SOCK_SEQPACKET 중 하나.
+
+### int backlog
 
        The backlog argument defines the maximum length to which the
        queue of pending connections for sockfd may grow.  If a
