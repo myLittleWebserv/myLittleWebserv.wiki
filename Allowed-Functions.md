@@ -100,6 +100,25 @@ struct sockaddr_in{
 사용예시
 
 ```
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/types.h>
+
+int main() {
+  int sfd = socket(AF_INET, SOCK_STREAM, 0);
+
+  struct sockaddr_in srv_addr;
+  in_addr_t netaddr = inet_addr("127.0.0.1");
+
+  memset(&srv_addr, 0, sizeof(srv_addr));
+  srv_addr.sin_family = AF_INET;
+  srv_addr.sin_port = htons(4000);
+  srv_addr.sin_addr.s_addr = htonl(netaddr);
+
+  bind(sfd, (struct sockaddr *)&srv_addr, sizeof(srv_addr));
+}
 
 ```
 
