@@ -64,6 +64,8 @@ struct sockaddr
  }; // 16 byte = 2byte + 14byte;
 ```
 ```
+typedef uint16_t in_port_t;
+
 /* Structure describing an Internet socket address.  */
 struct sockaddr_in
 {
@@ -76,7 +78,7 @@ struct sockaddr_in
 			   - __SOCKADDR_COMMON_SIZE
 			   - sizeof (in_port_t)
 			   - sizeof (struct in_addr)];
-}; // 16byte = 2byte + 4byte + 4byte + 8byte
+}; // 16byte = 2byte + 2byte + 4byte + 8byte
 ```
 
 
