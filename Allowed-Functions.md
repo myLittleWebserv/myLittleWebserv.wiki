@@ -75,7 +75,7 @@ struct sockaddr_in
 
     /* Pad to size of `struct sockaddr'.  */
     unsigned char sin_zero[sizeof (struct sockaddr)
-			   - __SOCKADDR_COMMON_SIZE
+			   - sizeof (sa_family)
 			   - sizeof (in_port_t)
 			   - sizeof (struct in_addr)];
 }; // 16byte = 2byte + 2byte + 4byte + 8byte
