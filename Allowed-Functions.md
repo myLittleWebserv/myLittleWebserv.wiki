@@ -174,7 +174,7 @@ int main() {
 * addr로 리턴되는 데이터의 정확한 형식은 소켓의 address family에 따라 정해짐.
 * NULL이면, 아무것도 채워지지 않음. 이 경우 addrlen도 NULL이어야함.
 
-### socklen_t* restrict arrlen
+### socklen_t* restrict addrlen
 * 입력값도 넣고, 반환값도 받는 인자.
 * addr이 가리키는 구조체 변수의 크기가 담겨있어야함. peer address의 실제 크기 반환.
 * 구조체의 크기가 작으면, 받은 주소가 짤려있음, 이 경우 addrlen은 호출 시의 입력값보다 큰 값을 리턴.
