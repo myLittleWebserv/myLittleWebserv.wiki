@@ -24,7 +24,7 @@
 - 클래스(타입: 구조체, enum 등) 이름은 파스칼 케이스 ( class PascalCase )
 - 클래스 멤버 변수 앞에 언더바( int _var ), 항상 private
 - 구조체는 특수한 사항(ex. 성능 문제)을 제외하고 사용하지 않는다.
-- 함수의 지역 변수 이름은 스네이크 케이스 ( char sanke_case )
+- 함수의 지역 변수 이름은 스네이크 케이스 ( char snake_case )
 - 매크로 상수와 enum값 대문자 ( enum MyBool { FALSE, TRUE } )
 - 클래스 private, protected 멤버 함수 앞에는 _(언더바) 한개 + 카멜 케이스 ( void _myFunc )
 - 클래스 public 멤버 함수 카멜 케이스 ( void myInterface )
