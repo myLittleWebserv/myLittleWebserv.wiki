@@ -54,11 +54,30 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 ### struct sockaddr
 
-`struct sockaddr
+```
+typedef unsigned short int sa_family_t;
+
+struct sockaddr
   {
-    short sa_;	/* Common data: address family and length.  */
-    char  sa_data[14];	/* Address data.  */
- };`
+    sa_family_t sa_family;    /* Common data: address family and length.  */
+    char  sa_data[14];	      /* Address data.  */
+ }; // 16 byte = 2byte + 14byte;
+```
+```
+/* Structure describing an Internet socket address.  */
+struct sockaddr_in
+{
+    sa_family_t sin_family;
+    in_port_t sin_port;			/* Port number.  */
+    struct in_addr sin_addr;		/* Internet address.  */
+
+    /* Pad to size of `struct sockaddr'.  */
+    unsigned char sin_zero[sizeof (struct sockaddr)
+			   - __SOCKADDR_COMMON_SIZE
+			   - sizeof (in_port_t)
+			   - sizeof (struct in_addr)];
+}; // 16byte = 2byte + 4byte + 4byte + 8byte
+```
 
 
 
