@@ -13,22 +13,22 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 ## socket (int domain, int type, int protocol) [man socket](https://man7.org/linux/man-pages/man2/socket.2.html)
 
 ### domain
-* AF_INET      IPv4 Internet protocols <-이거 쓸 듯 ?       [ip(7)](https://man7.org/linux/man-pages/man7/ip.7.html)
+* **AF_INET**      IPv4 Internet protocols <-이거 쓸 듯 ?       [ip(7)](https://man7.org/linux/man-pages/man7/ip.7.html)
 
 다른 예시
-* AF_INET6     IPv6 Internet protocols                    [ipv6(7)](https://man7.org/linux/man-pages/man7/ipv6.7.html) 
-* AF_UNIX      Local communication                        [unix(7)](https://man7.org/linux/man-pages/man7/unix.7.html)
-* AF_LOCAL     Synonym for AF_UNIX
-* AF_APPLETALK AppleTalk                                  [ddp(7)](https://man7.org/linux/man-pages/man7/ddp.7.html)  
+* **AF_INET6**     IPv6 Internet protocols                    [ipv6(7)](https://man7.org/linux/man-pages/man7/ipv6.7.html) 
+* **AF_UNIX**      Local communication                        [unix(7)](https://man7.org/linux/man-pages/man7/unix.7.html)
+* **AF_LOCAL**     Synonym for AF_UNIX
+* **AF_APPLETALK** AppleTalk                                  [ddp(7)](https://man7.org/linux/man-pages/man7/ddp.7.html)  
 
 다른 옵션은 man page 참고.
 
 ### type
-* SOCK_STREAM   Provides sequenced, reliable, two-way, connection-based
+* **SOCK_STREAM**   Provides sequenced, reliable, two-way, connection-based
               byte streams.  An out-of-band data transmission mechanism
               may be supported. (TCP)
 
-* SOCK_DGRAM    Supports datagrams (connectionless, unreliable messages of
+* **SOCK_DGRAM**    Supports datagrams (connectionless, unreliable messages of
               a fixed maximum length). (UDP)
 
 다른 옵션은 man page 참고.
