@@ -54,7 +54,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 ## int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen)
 
-[man inet_addr](https://man7.org/linux/man-pages/man2/bind.2.html)
+[man bind](https://man7.org/linux/man-pages/man2/bind.2.html)
 
 ### struct sockaddr
 
