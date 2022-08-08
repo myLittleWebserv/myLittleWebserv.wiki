@@ -175,15 +175,9 @@ int main() {
 * NULL이면, 아무것도 채워지지 않음. 이 경우 addrlen도 NULL이어야함.
 
 ### socklen_t* restrict arrlen
-
-       The addrlen argument is a value-result argument: the caller must
-       initialize it to contain the size (in bytes) of the structure
-       pointed to by addr; on return it will contain the actual size of
-       the peer address.
-
-       The returned address is truncated if the buffer provided is too
-       small; in this case, addrlen will return a value greater than was
-       supplied to the call.
+* 입력값도 넣고, 반환값도 받는 인자.
+* addr이 가리키는 구조체 변수의 크기가 담겨있어야함. peer address의 실제 크기 반환.
+* 구조체의 크기가 작으면, 받은 주소가 짤려있음, 이 경우 addrlen은 호출 시의 입력값보다 큰 값을 리턴.
 
        If no pending connections are present on the queue, and the
        socket is not marked as nonblocking, accept() blocks the caller
