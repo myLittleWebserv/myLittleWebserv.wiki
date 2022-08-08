@@ -33,7 +33,9 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 다른 옵션은 man page 참고.
 
+### protocol
 
+/etc/protocols 참고.
 
 
 
