@@ -47,7 +47,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 /etc/protocols 참고.
 
 ### RETURN VALUE
-* 성공 : 소켓 FD
+* 성공 : 새로운 소켓 FD
 * 실패 : -1, errno 
 
 
@@ -198,25 +198,9 @@ int main() {
        Alternatively, you can set the socket to deliver SIGIO when
        activity occurs on a socket; see [socket(7)](https://man7.org/linux/man-pages/man7/socket.7.html) for details.
 
-       If flags is 0, then accept4() is the same as accept().  The
-       following values can be bitwise ORed in flags to obtain different
-       behavior:
-
-       SOCK_NONBLOCK
-              Set the O_NONBLOCK file status flag on the open file
-              description (see [open(2)](https://man7.org/linux/man-pages/man2/open.2.html)) referred to by the new file
-              descriptor.  Using this flag saves extra calls to [fcntl(2)](https://man7.org/linux/man-pages/man2/fcntl.2.html)
-              to achieve the same result.
-
-       SOCK_CLOEXEC
-              Set the close-on-exec (FD_CLOEXEC) flag on the new file
-              descriptor.  See the description of the O_CLOEXEC flag in
-              [open(2)](https://man7.org/linux/man-pages/man2/open.2.html) for reasons why this may be useful.
-### RETURN VALUE         [top](https://man7.org/linux/man-pages/man2/accept4.2.html#top_of_page)
-       On success, these system calls return a file descriptor for the
-       accepted socket (a nonnegative integer).  On error, -1 is
-       returned, [errno](https://man7.org/linux/man-pages/man3/errno.3.html) is set to indicate the error, and addrlen is left
-       unchanged.
+### RETURN VALUE
+* 성공: peer socket fd
+* 실패: -1, errno, addrlen 안 바뀜
 
    Error handling
        Linux accept() (and accept4()) passes already-pending network
