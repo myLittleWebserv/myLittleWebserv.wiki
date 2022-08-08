@@ -10,7 +10,9 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 - ntohs, ntohl 은 반대.
 
 
-## socket (int domain, int type, int protocol) [man socket](https://man7.org/linux/man-pages/man2/socket.2.html)
+## socket (int domain, int type, int protocol) 
+
+[man socket](https://man7.org/linux/man-pages/man2/socket.2.html)
 
 ### domain
 * **AF_INET**      IPv4 Internet protocols <-이거 쓸 듯 ?       [ip(7)](https://man7.org/linux/man-pages/man7/ip.7.html)
