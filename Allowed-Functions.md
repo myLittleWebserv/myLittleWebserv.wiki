@@ -79,6 +79,12 @@ struct sockaddr_in
 			   - sizeof (in_port_t)
 			   - sizeof (struct in_addr)];
 }; // 16byte = 2byte + 2byte + 4byte + 8byte
+
+typedef uint32_t in_addr_t;
+struct in_addr
+{
+    in_addr_t s_addr;
+};
 ```
 
 
