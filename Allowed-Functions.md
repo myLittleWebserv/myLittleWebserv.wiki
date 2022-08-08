@@ -43,7 +43,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 ### RETURN VALUE
 * 성공 : 소켓 FD
-* 실패 : -1, errno 설정
+* 실패 : -1, errno 
 
 
 ## inet_addr
@@ -96,6 +96,17 @@ struct sockaddr_in{
 }; // 16byte = 2byte + 2byte + 4byte + 8byte
 
 ```
+
+사용예시
+
+```
+
+```
+
+### RETURN VALUE
+성공: 0
+실패: -1, errno
+       
 
 
 
