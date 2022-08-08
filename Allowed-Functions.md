@@ -137,7 +137,7 @@ int main() {
 
 ## listen
 
-[man page](https://man7.org/linux/man-pages/man2/listen.2.html)
+[man listen](https://man7.org/linux/man-pages/man2/listen.2.html)
 
 `int listen(int sockfd, int backlog);`
 
