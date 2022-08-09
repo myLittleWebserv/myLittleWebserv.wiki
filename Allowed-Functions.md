@@ -14,7 +14,8 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 # < socket and relevants >
 ## socket
 
-[man socket](https://man7.org/linux/man-pages/man2/socket.2.html)
+[man 2 socket](https://man7.org/linux/man-pages/man2/socket.2.html)
+[man 7 socket](https://linux.die.net/man/7/socket)
 
 `int socket (int domain, int type, int protocol);`
 
@@ -180,15 +181,11 @@ int main() {
 * 입력값도 넣고, 반환값도 받는 인자.
 * addr이 가리키는 구조체 변수의 크기가 담겨있어야함. peer address의 실제 크기 반환.
 * 구조체의 크기가 작으면, 받은 주소가 짤려있음, 이 경우 addrlen은 호출 시의 입력값보다 큰 값을 리턴.
-
-       If no pending connections are present on the queue, and the
-       socket is not marked as nonblocking, accept() blocks the caller
-       until a connection is present.  If the socket is marked
-       nonblocking and no pending connections are present on the queue,
-       accept() fails with the error EAGAIN or EWOULDBLOCK.
+* 소켓이 BLOCK 상태에서 queue가 비어 있으면 accept는 프로그램을 blocking 상태로 기다리게 함.
+* 소켓이 NON-BLOCK 상태에서 queue가 비어 있으면 accept는 EAGAIN 또는 EWOULDBLOCK를 리턴.
 
        In order to be notified of incoming connections on a socket, you
-       can use [select(2)](https://man7.org/linux/man-pages/man2/select.2.html), [poll(2)](https://man7.org/linux/man-pages/man2/poll.2.html), or [epoll(7)](https://man7.org/linux/man-pages/man7/epoll.7.html).  A readable event will
+       can use   A readable event will
        be delivered when a new connection is attempted and you may then
        call accept() to get a socket for that connection.
        Alternatively, you can set the socket to deliver SIGIO when
@@ -213,6 +210,11 @@ int main() {
 
 
 # < select and equivalents >
+
+[man 2 select](https://man7.org/linux/man-pages/man2/select.2.html) <br>
+[man 2 poll](https://man7.org/linux/man-pages/man2/poll.2.html)<br>
+[man 7 epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)<br>
+[man 2 kevent](https://www.freebsd.org/cgi/man.cgi?query=kevent&apropos=0&sektion=0&manpath=FreeBSD+9.0-RELEASE&arch=default&format=html)<br>
 
 This is I/O multiflexing
 
