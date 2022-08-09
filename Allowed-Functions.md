@@ -1,5 +1,5 @@
 
-# host & network byteorder funcs
+#< host & network byteorder funcs >
 ## htons, htonl, ntohs, ntohl
 
 host의 byte order에서 network btye order로 바꿔주는 함수.
@@ -9,7 +9,9 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 - htonl(unsigned long int)
 - ntohs, ntohl 은 반대.
 
-# socket and relevants
+
+
+#< socket and relevants >
 ## socket
 
 [man socket](https://man7.org/linux/man-pages/man2/socket.2.html)
@@ -210,7 +212,7 @@ int main() {
 
 
 
-# select and equivalents
+#< select and equivalents >
 
 This is I/O multiflexing
 
@@ -252,7 +254,7 @@ KingGodGuitarist hyeonski님의 kqueue 강의
 
 
 
-# file descriptor control
+#< file descriptor control >
 
 [https://reakwon.tistory.com/110](https://reakwon.tistory.com/110)
 
