@@ -56,7 +56,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 ## inet_addr
 
-[man inet_addr](https://www.freebsd.org/cgi/man.cgi?query=inet_addr&apropos=0&sektion=0&manpath=FreeBSD+4.6-RELEASE&format=html)
+[man 3 inet_addr](https://www.freebsd.org/cgi/man.cgi?query=inet_addr&apropos=0&sektion=0&manpath=FreeBSD+4.6-RELEASE&format=html)
 
 `in_addr_t inet_addr(const char *ip);`
 
@@ -66,7 +66,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 
 ## bind
 
-[man bind](https://man7.org/linux/man-pages/man2/bind.2.html)
+[man 2 bind](https://man7.org/linux/man-pages/man2/bind.2.html)
 
 `int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);`
 
@@ -141,7 +141,7 @@ int main() {
 
 ## listen
 
-[man listen](https://man7.org/linux/man-pages/man2/listen.2.html)
+[man 2 listen](https://man7.org/linux/man-pages/man2/listen.2.html)
 
 `int listen(int sockfd, int backlog);`
 
@@ -160,7 +160,7 @@ int main() {
 
 ## accept
 
-[man accept](https://man7.org/linux/man-pages/man2/accept4.2.html)
+[man 2 accept](https://man7.org/linux/man-pages/man2/accept4.2.html)
 
 `int accept(int sockfd, struct sockaddr *restrict addr, socklen_t *restrict addrlen);`
 
