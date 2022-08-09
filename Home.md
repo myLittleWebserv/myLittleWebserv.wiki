@@ -12,7 +12,7 @@
 
 
 # 📑 Docs
-+ [📚 hakim's Allowed Function Summary](https://island-zebra-5e0.notion.site/Allowed-functions-d694708c71684aa7a84a3195c3956a09) | <a href="https://github.com/triplecheeseburger>김한결 @hakim</a>
++ [📚 hakim's Allowed Function Summary](https://island-zebra-5e0.notion.site/Allowed-functions-d694708c71684aa7a84a3195c3956a09) | <a href="https://github.com/triplecheeseburger">김한결 @hakim</a>
 
 
 
