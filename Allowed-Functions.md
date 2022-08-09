@@ -1,5 +1,5 @@
 
-
+# host & network byteorder funcs
 ## htons, htonl, ntohs, ntohl
 
 host의 byte order에서 network btye order로 바꿔주는 함수.
@@ -9,7 +9,7 @@ host의 byte order에서 network btye order로 바꿔주는 함수.
 - htonl(unsigned long int)
 - ntohs, ntohl 은 반대.
 
-
+# socket and relevants
 ## socket
 
 [man socket](https://man7.org/linux/man-pages/man2/socket.2.html)
@@ -208,3 +208,69 @@ int main() {
 
 
 
+
+
+# select and equivalents
+
+This is I/O multiflexing
+
+[https://applefarm.tistory.com/144](https://applefarm.tistory.com/144)
+
+블로그에 거의 완벽하게 정리되어 있네요.. 참내
+
+- select
+- poll
+- epoll(epoll_create, epoll_ctil, epoll_wait)
+- kqueue(kqueue, kevent) → BSD 버젼의 epoll
+
+poll은 내부적으로 select로 구현되어있다
+
+select와 poll의 차이는 fd 최대 개수. 
+
+select는 1024개로(대부분의 시스템에서) 하드코딩되어 있습니다.(/usr/include/sys/select.h, /usr/include/bits/typesizes.h에서 FD_SETSIZE로 검색)
+
+epoll, kqueue에 비해 select와 poll은 구리다. fd를 하나하나 체크하냐, 아니냐의 차이. 
+
+```java
+select의 단점을 극복하기 위해 커널 레벨의 멀티플렉싱을 지원함. 
+fd에 대한 루프를 돌지 않고, 커널에게 정보를 요청하는 함수를 호출할 때마다 전체 관찰 대상에 대한 정보를 넘기지도 않는다.
+또한 epoll_wait함수를 호출하면 관찰 대상의 정보를 매번 전달할 필요가 없다.
+이 부분을 직접 운영체제에서 담당하고, 관찰 대상의 저장소를 만들어달라고 OS에 요청하면 그 저장소에 해당하는 fd를 리턴해준다.
+관찰 대상 범위가 달라지면 epoll_fd를 통해 확인을 한다. 따라서 전체 fd 리스트를 순회하면서 FD_ISSET을 하지 않아도 된다.
+```
+
+<img width="200" alt="스크린샷 2022-08-09 오전 10 45 24" src="https://user-images.githubusercontent.com/90166901/183548167-9c0fe722-a7e4-4173-bd23-278fb86b0ebb.png">
+
+
+[https://monkey.org/~provos/libevent/libevent-benchmark.jpg](https://monkey.org/~provos/libevent/libevent-benchmark.jpg)
+
+지수적으로 차이나는 성능..
+
+KingGodGuitarist hyeonski님의 kqueue 강의
+
+[https://hyeonski.tistory.com/9](https://hyeonski.tistory.com/9)
+
+
+
+# file descriptor control
+
+[https://reakwon.tistory.com/110](https://reakwon.tistory.com/110)
+
+- fcntl
+    
+    열린 fd의 속성을 변경합니다. open이 없는데 fd를 어케 열죠? kqueue가 열어줍니다. close가 없는데 fd를 어떻게 닫죠? C ++98의 모든 함수가 허용되었다는 사실! open도 쓸 수 있었다… 아무튼 그럼
+    
+- flag - `F_SETFL, O_NONBLOCK`
+    - F_SETFL
+        
+        파일 상태 속성들을 세번째 인수로 받아 설정합니다. **O_APPEND, O_NONBLOCK, O_SYNC, O_DSYNC, O_RSYNC, O_FSYNC, O_ASYNC 속성만 변경**
+        할 수 있습니다. 읽기, 쓰기 관련 플래그(O_WRONLY, O_RDONLY, O_RDWR)은 조회할 수는 있지만 변경할 수 없음을 유의하세요.
+        
+    - O_NONBLOCK
+        
+        !<img width="862" alt="스크린샷 2022-08-09 오전 11 01 53" src="https://user-images.githubusercontent.com/90166901/183548096-3d81f518-cf23-498e-b516-752f4c976c5f.png">
+
+        
+        요지는(이쑤시개 아님) 입력 대기 없이 프로그램은 계속된다는 점
+        
+        BLOCK하지 않습니다
