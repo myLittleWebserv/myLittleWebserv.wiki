@@ -183,12 +183,7 @@ int main() {
 * 구조체의 크기가 작으면, 받은 주소가 짤려있음, 이 경우 addrlen은 호출 시의 입력값보다 큰 값을 리턴.
 * 소켓이 BLOCK 상태에서 queue가 비어 있으면 accept는 프로그램을 blocking 상태로 기다리게 함.
 * 소켓이 NON-BLOCK 상태에서 queue가 비어 있으면 accept는 EAGAIN 또는 EWOULDBLOCK를 리턴.
-
-       In order to be notified of incoming connections on a socket, you
-       can use   A readable event will
-       be delivered when a new connection is attempted and you may then
-       call accept() to get a socket for that connection.
-       Alternatively, you can set the socket to deliver SIGIO when
+* you can set the socket to deliver SIGIO when
        activity occurs on a socket; see [socket(7)](https://man7.org/linux/man-pages/man7/socket.7.html) for details.
 
 ### RETURN VALUE
