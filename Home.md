@@ -12,7 +12,7 @@
 
 
 # 📑 Docs
-+ [📚 기능 구현 정리](https://seen-crime-5eb.notion.site/3bcb891ed1924b6dadfb32995a2105d5?v=ab46884c883a4eb0b5685de097c0a864) | <a href="https://github.com/KimDae-hyun">김대현 @daekim</a>
++ [📚 hakim's Allowed Function Summary](https://island-zebra-5e0.notion.site/Allowed-functions-d694708c71684aa7a84a3195c3956a09) | <a href="https://github.com/triplecheeseburger>김한결 @hakim</a>
 
 
 
