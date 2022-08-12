@@ -51,7 +51,7 @@
 - [rfc7230 Message Syntax and Routing](https://www.rfc-editor.org/rfc/rfc7230)
 - [rfc7231 Semantics and Content](https://www.rfc-editor.org/rfc/rfc7231.html)
 - [rfc7232 Conditional Requests](https://www.rfc-editor.org/rfc/rfc7232.html)
-- [rfc7233 Rnage Requests](https://www.rfc-editor.org/rfc/rfc7233.html)
+- [rfc7233 Range Requests](https://www.rfc-editor.org/rfc/rfc7233.html)
 - [rfc7234 Caching](https://www.rfc-editor.org/rfc/rfc7234.html)
 - [rfc7235 Authetication](https://www.rfc-editor.org/rfc/rfc7235.html)
 
