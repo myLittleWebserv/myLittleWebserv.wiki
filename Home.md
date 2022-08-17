@@ -10,6 +10,7 @@
 
 # 🖼 설계
 + [Class 정의](https://github.com/myLittleWebserv/myLittleWebserv/wiki/Class-정의)
++ [Flow chart](https://app.diagrams.net/#HmyLittleWebserv%2FmyLittleWebserv%2Fmain%2FFlowChart.drawio)
 
 # 📑 Docs
 + [📚 Allowed Function](https://github.com/myLittleWebserv/myLittleWebserv/wiki/Allowed-Functions)
