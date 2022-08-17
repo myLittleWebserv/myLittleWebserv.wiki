@@ -11,6 +11,7 @@
 # 🖼 설계
 + [Class 정의](https://github.com/myLittleWebserv/myLittleWebserv/wiki/Class-정의)
 + [Flow chart](https://app.diagrams.net/#HmyLittleWebserv%2FmyLittleWebserv%2Fmain%2FFlowChart.drawio)
++ [Config 파일 정의](https://www.notion.so/Config-f2f92840eda74e3686f6b957045c8e48)
 
 # 📑 Docs
 + [📚 Allowed Function](https://github.com/myLittleWebserv/myLittleWebserv/wiki/Allowed-Functions)
