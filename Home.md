@@ -9,7 +9,7 @@
 
 
 # 🖼 설계
-
++ [Class 정의](https://github.com/myLittleWebserv/myLittleWebserv/wiki/Class-정의)
 
 # 📑 Docs
 + [📚 Allowed Function](https://github.com/myLittleWebserv/myLittleWebserv/wiki/Allowed-Functions)
