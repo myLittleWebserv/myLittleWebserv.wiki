@@ -1,11 +1,6 @@
 🌈Welcome to the myLittleWebserv wiki!🌈
 
 
-# TODO
-- 2022/08/17
-- [ ] 각 클래스 별 명세 확정하기
-- [ ] 확정 후 클래스 헤더(hpp) 작성
-
 # 🗣 회의록
 + [🧎‍♂️Week1: 자기소개 및 기획 참여](https://github.com/myLittleWebserv/myLittleWebserv/wiki/🧎%E2%80%8D♂%EF%B8%8FWeek1:-자기소개-및-기획)
 
