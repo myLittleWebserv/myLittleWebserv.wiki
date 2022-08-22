@@ -58,3 +58,4 @@
 - [rfc7235 Authetication](https://www.rfc-editor.org/rfc/rfc7235.html)
 
 - [nginx conf](https://www.nginx.com/resources/wiki/start/topics/examples/full/#)
+- [network stack](https://d2.naver.com/helloworld/47667)
