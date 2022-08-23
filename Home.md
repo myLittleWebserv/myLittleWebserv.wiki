@@ -60,3 +60,4 @@
 - [nginx conf](https://www.nginx.com/resources/wiki/start/topics/examples/full/#)
 - [network stack](https://d2.naver.com/helloworld/47667)
 - [close wait](https://tech.kakao.com/2016/04/21/closewait-timewait/#part-i-close_wait)
+- [Coping with the TCP TIME-WAIT state on busy Linux servers](https://vincent.bernat.ch/en/blog/2014-tcp-time-wait-state-linux)
